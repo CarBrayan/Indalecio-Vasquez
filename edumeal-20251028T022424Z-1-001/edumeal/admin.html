@@ -1,0 +1,85 @@
+<?php
+include("conexion.php");
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduMeal - Acceso Administrador</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #e0f8e0;
+      background-image: url('https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.92);
+      min-height: 100vh;
+    }
+    .fade-in {
+      animation: fadeIn 1.5s ease-in;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="overlay">
+  <!-- Navegación -->
+  <nav class="bg-green-700 text-white px-6 py-4 shadow-md flex justify-between items-center fade-in">
+    <div class="text-3xl font-bold flex items-center gap-2">
+      🥦 EduMeal
+    </div>
+    <div class="space-x-4">
+     <a href="index.php" class="hover:underline"><a href="file:///C:/wamp/www/edumeal/inicio.html"class="hover:underline">🍝 inicio</a>
+        <a href="admin.php" class="hover:underline"><a href="file:///C:/wamp/www/edumeal/admin.html"class="hover:underline">🧑 Admin</a>
+  
+      <a href="registro_secundaria.php" class="hover:underline"><a href="file:///C:/wamp/www/edumeal/registro.html"class="hover:underline">🥗 Registro</a>
+      <a href="file:///C:/wamp/www/edumeal/exportar.html" class="hover:underline bg-white text-green-700 px-3 py-1 rounded hover:bg-green-100">
+     🍎 Exportar</a>
+    </div>
+  </nav>
+
+   
+  <!-- Formulario de acceso -->
+  <div class="flex items-center justify-center py-10 fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-md text-center">
+      <div class="text-4xl font-bold text-green-700 flex items-center justify-center gap-2 mb-6">
+        🥦 <span>EduMeal</span>
+      </div>
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Icono Usuario" class="w-24 mx-auto mb-4">
+      <h2 class="text-2xl font-semibold text-green-800 mb-2">Ingreso Administrador</h2>
+      <p class="mb-6 text-sm text-gray-700">Sistema de control del restaurante escolar</p>
+    
+      <form method="POST" action="verificar_login.php" class="space-y-4 text-left">
+        <div>
+          <label class="block font-medium text-sm text-green-700" for="usuario">Usuario</label>
+          <input type="text" name="usuario" id="usuario" required class="w-full border p-2 rounded">
+        </div>
+        <div>
+          <label class="block font-medium text-sm text-green-700" for="clave">Contraseña</label>
+          <input type="password" name="clave" id="clave" required class="w-full border p-2 rounded">
+        </div>
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded shadow-md">Ingresar</button>
+      </form>
+      <div id="mensaje-bienvenida" class="text-green-700 text-sm mt-4 hidden">Bienvenido administrador, validando acceso...</div>
+    </div>
+  </div>
+</div>
+<script>
+  const form = document.querySelector('form');
+  const mensaje = document.getElementById('mensaje-bienvenida');
+  form.addEventListener('submit', function (e) {
+    mensaje.classList.remove('hidden');
+    setTimeout(() => mensaje.classList.add('hidden'), 4000);
+  });
+</script>
+</body>
+</html>
+

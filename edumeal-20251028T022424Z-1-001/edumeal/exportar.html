@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Exportar Registros - EduMeal</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+	background-color: #FFF; /* Verde claro pastel */
+    }
+    nav {
+      background-color: #38a169;
+    }
+    header {
+      background-color:#38a169;
+	  ;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+  <!-- Navegación -->
+  <nav class="bg-green-900 text-white px-6 py-4 shadow-md flex justify-between items-center">
+      <div class="text-3xl font-bold flex items-center gap-2">
+      EduMeal</span>
+    </div>
+    <div class="space-x-4 text-sm md:text-base">
+      <a href="index.php" class="inline-flex items-center gap-1 hover:underline"><a href="file:///C:/wamp/www/edumeal/inicio.html" class="hover:underline">🏠 <span>Inicio</span></a>
+      
+       <a href="admin.php" class="hover:underline"><a href="file:///C:/wamp/www/edumeal/admin.html" class="hover:underline">🧑 Admin</a>
+       
+      <a href="registro_secundaria.php" class="inline-flex items-center gap-1 hover:underline">‍<a href="file:///C:/wamp/www/edumeal/registro.html" class="hover:underline">🍳 <span>Registro</span></a>
+      <a href="exportar.php" class="inline-flex items-center gap-1 hover:underline font-bold underline"> 
+      <a href="file:///C:/wamp/www/edumeal/exportar.html"class="hover:underline">📊 <span>Exportar</span></a>
+    </div>
+  </nav>
+
+  <!-- Encabezado -->
+  <header class="bg-green-700 text-white text-center py-8 shadow">
+    <h1 class="text-3xl font-bold">📊 Exportar Registros</h1>
+    <p class="text-sm">Filtra los registros del restaurante escolar y descárgalos</p>
+  </header>
+
+  <!-- Formulario -->
+  <main class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow mt-6">
+    <form action="descargar_registros.php" method="POST" class="space-y-4">
+      <div>
+        <label class="font-semibold">📅 Fecha de inicio:</label>
+        <input type="date" name="fecha_inicio" required class="w-full border p-2 rounded mt-1">
+      </div>
+      <div>
+        <label class="font-semibold">📅 Fecha de fin:</label>
+        <input type="date" name="fecha_fin" required class="w-full border p-2 rounded mt-1">
+      </div>
+      <div>
+        <label class="font-semibold">🗓️ Frecuencia:</label>
+        <select name="frecuencia" class="w-full border p-2 rounded mt-1">
+          <option value="semanal">Semanal</option>
+          <option value="mensual">Mensual</option>
+          <option value="anual">Anual</option>
+        </select>
+      </div>
+      <div>
+        <label class="font-semibold">🧾 Formato de descarga:</label>
+        <select name="formato" class="w-full border p-2 rounded mt-1">
+          <option value="excel">Excel (.csv)</option>
+          <option value="pdf">PDF</option>
+        </select>
+      </div>
+      <div class="text-center pt-4">
+        <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded shadow hover:bg-green-700 transition">
+          📥 Generar Reporte
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="bg-green-600 text-white text-center py-4 mt-12">
+    <p>&copy; 2025 EduMeal </p>
+  </footer>
+
+</body>
+</html>
